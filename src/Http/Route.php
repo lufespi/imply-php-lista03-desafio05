@@ -2,7 +2,7 @@
 
 namespace Http;
 
-class Route
+class Route // Registro de rotas -> Dispatcher diz para qual controller deve rodar
 {
     private static array $routes = [];
 
