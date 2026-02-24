@@ -25,14 +25,6 @@ class Category
         return $this->name;
     }
 
-    public function setName(string $name): void
-    {
-        if (empty(trim($name))) {
-            throw new \InvalidArgumentException('Nome da categoria não pode ser vazio');
-        }
-        $this->name = $name;
-    }
-
     public function toArray(): array
     {
         return [

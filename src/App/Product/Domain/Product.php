@@ -34,22 +34,9 @@ class Product
         return $this->name;
     }
 
-    public function setName(string $name): void
-    {
-        $this->name = $name;
-    }
-
     public function getPrice(): int
     {
         return $this->price_in_cents;
-    }
-
-    public function setPrice(int $price_in_cents): void
-    {
-        if ($price_in_cents < 0) {
-            throw new \InvalidArgumentException('Preço não pode ser negativo');
-        }
-        $this->price_in_cents = $price_in_cents;
     }
 
     public function getStock(): int
@@ -57,22 +44,9 @@ class Product
         return $this->stock;
     }
 
-    public function setStock(int $stock): void
-    {
-        if ($stock < 0) {
-            throw new \InvalidArgumentException('Estoque não pode ser negativo');
-        }
-        $this->stock = $stock;
-    }
-
     public function getCategoryId(): string
     {
         return $this->category_id;
-    }
-
-    public function setCategoryId(string $category_id): void
-    {
-        $this->category_id = $category_id;
     }
 
     public function reduceStock(int $quantity): void

@@ -22,7 +22,6 @@ class UpdateCategoryUseCase
             return null;
         }
 
-        // Validar nome não vazio se fornecido
         if (isset($data['name']) && empty(trim($data['name']))) {
             throw new \InvalidArgumentException('Nome da categoria não pode ser vazio');
         }

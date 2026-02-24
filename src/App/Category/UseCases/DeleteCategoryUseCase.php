@@ -20,13 +20,11 @@ class DeleteCategoryUseCase
 
     public function execute(string $id): bool
     {
-        // Verificar se categoria existe
         $category = $this->repository->findById($id);
         if (!$category) {
             return false;
         }
 
-        // Verificar se tem produtos vinculados
         $products = $this->productRepository->findAll();
         foreach ($products as $product) {
             if ($product->getCategoryId() === $id) {

@@ -40,7 +40,7 @@ class InMemoryCategoryRepository implements CategoryRepositoryInterface
         return $categories;
     }
 
-    public function findById(string $id): ?Category // Retorna nulo tambem
+    public function findById(string $id): ?Category
     {
         if (!isset($_SESSION[self::SESSION_KEY][$id])) {
             return null;

@@ -16,7 +16,6 @@ class CreateCategoryUseCase
 
     public function execute(array $data): Category
     {
-        // Validar nome não vazio
         if (empty(trim($data['name']))) {
             throw new \InvalidArgumentException('Nome da categoria não pode ser vazio');
         }
