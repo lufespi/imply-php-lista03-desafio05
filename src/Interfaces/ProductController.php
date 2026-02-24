@@ -29,7 +29,6 @@ class ProductController extends BaseController
         try {
             $data = $this->getRequestBody();
 
-            // Validações
             $this->validateRequired($data, ['name', 'price_in_cents', 'stock', 'category_id']);
             $this->validateNumeric($data['price_in_cents'], 'price_in_cents');
             $this->validateNumeric($data['stock'], 'stock');
@@ -50,7 +49,6 @@ class ProductController extends BaseController
         try {
             $params = $this->getQueryParams();
 
-            // Se há ID na query string, busca por ID
             if (isset($params['id'])) {
                 $this->getById();
                 return;
@@ -97,7 +95,6 @@ class ProductController extends BaseController
                 $this->errorResponse('ID não fornecido', 400);
             }
 
-            // Validações condicionais
             if (isset($data['price_in_cents'])) {
                 $this->validateNumeric($data['price_in_cents'], 'price_in_cents');
             }

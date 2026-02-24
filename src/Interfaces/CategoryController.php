@@ -26,7 +26,6 @@ class CategoryController extends BaseController
         try {
             $data = $this->getRequestBody();
 
-            // Validações
             $this->validateRequired($data, ['name']);
 
             $use_case = new CreateCategoryUseCase($this->repository);
@@ -45,7 +44,6 @@ class CategoryController extends BaseController
         try {
             $params = $this->getQueryParams();
 
-            // Se há ID na query string, busca por ID
             if (isset($params['id'])) {
                 $this->getById();
                 return;
