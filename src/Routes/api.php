@@ -2,18 +2,18 @@
 
 use Http\Route;
 
-Route::post('/categories', 'CategoryController@create');
-Route::get('/categories', 'CategoryController@list');
-Route::put('/categories', 'CategoryController@update');
-Route::delete('/categories', 'CategoryController@delete');
+Route::post('/api/categories', 'CategoryController@create');
+Route::get('/api/categories', 'CategoryController@list');
+Route::put('/api/categories', 'CategoryController@update');
+Route::delete('/api/categories', 'CategoryController@delete');
 
-Route::post('/products', 'ProductController@create');
-Route::get('/products', 'ProductController@list');
-Route::put('/products', 'ProductController@update');
-Route::delete('/products', 'ProductController@delete');
+Route::post('/api/products', 'ProductController@create');
+Route::get('/api/products', 'ProductController@list');
+Route::put('/api/products', 'ProductController@update');
+Route::delete('/api/products', 'ProductController@delete');
 
-Route::post('/orders', 'OrderController@create');
-Route::get('/orders', 'OrderController@list');
-Route::put('/orders', 'OrderController@update');
-Route::delete('/orders', 'OrderController@delete');
+Route::post('/api/orders', 'OrderController@create');
+Route::get('/api/orders', 'OrderController@list');
+Route::put('/api/orders', 'OrderController@update');
+Route::delete('/api/orders', 'OrderController@delete');
 
