@@ -2,7 +2,7 @@
 
 function autoload($class)
 {
-    $base_dir = __DIR__ . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR;
+    $base_dir = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR;
     
     $file = $base_dir . str_replace('\\', DIRECTORY_SEPARATOR, $class) . '.php';
     
