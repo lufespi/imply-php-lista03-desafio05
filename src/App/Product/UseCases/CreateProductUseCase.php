@@ -19,21 +19,10 @@ class CreateProductUseCase
 
     public function execute(array $data): Product
     {
-
         $category = $this->category_repository->findById($data['category_id']);
 
         if (!$category) {
             throw new \InvalidArgumentException('Categoria não encontrada');
-        }
-
-
-        if ($data['price_in_cents'] < 0) {
-            throw new \InvalidArgumentException('Preço não pode ser negativo');
-        }
-
-
-        if ($data['stock'] < 0) {
-            throw new \InvalidArgumentException('Estoque não pode ser negativo');
         }
 
         $product = new Product(

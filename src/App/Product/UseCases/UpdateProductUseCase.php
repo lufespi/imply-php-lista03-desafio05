@@ -32,14 +32,6 @@ class UpdateProductUseCase
             }
         }
 
-        if (isset($data['price_in_cents']) && $data['price_in_cents'] < 0) {
-            throw new \InvalidArgumentException('Preço não pode ser negativo');
-        }
-
-        if (isset($data['stock']) && $data['stock'] < 0) {
-            throw new \InvalidArgumentException('Estoque não pode ser negativo');
-        }
-
         $updated_product = new Product(
             $data['name'] ?? $existing_product->getName(),
             $data['price_in_cents'] ?? $existing_product->getPrice(),

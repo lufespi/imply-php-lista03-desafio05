@@ -16,10 +16,6 @@ class CreateCategoryUseCase
 
     public function execute(array $data): Category
     {
-        if (empty(trim($data['name']))) {
-            throw new \InvalidArgumentException('Nome da categoria não pode ser vazio');
-        }
-
         $category = new Category($data['name']);
 
         return $this->repository->create($category);

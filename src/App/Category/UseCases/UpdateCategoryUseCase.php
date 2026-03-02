@@ -22,10 +22,6 @@ class UpdateCategoryUseCase
             return null;
         }
 
-        if (isset($data['name']) && empty(trim($data['name']))) {
-            throw new \InvalidArgumentException('Nome da categoria não pode ser vazio');
-        }
-
         $updated_category = new Category(
             $data['name'] ?? $existing_category->getName(),
             $id

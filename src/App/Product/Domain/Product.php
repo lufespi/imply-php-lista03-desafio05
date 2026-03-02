@@ -17,11 +17,27 @@ class Product
         string $category_id,
         ?string $id = null
     ) {
+        $this->validatePriceInCents($price_in_cents);
+        $this->validateStock($stock);
         $this->id = $id ?? uniqid('prod_', true);
         $this->name = $name;
         $this->price_in_cents = $price_in_cents;
         $this->stock = $stock;
         $this->category_id = $category_id;
+    }
+
+    private function validatePriceInCents(int $price_in_cents): void
+    {
+        if ($price_in_cents < 0) {
+            throw new \InvalidArgumentException('Preço não pode ser negativo');
+        }
+    }
+
+    private function validateStock(int $stock): void
+    {
+        if ($stock < 0) {
+            throw new \InvalidArgumentException('Estoque não pode ser negativo');
+        }
     }
 
     public function getId(): string

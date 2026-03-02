@@ -29,7 +29,6 @@ class CreateOrderUseCase
 
     public function execute(array $data): Order
     {
-
         if (empty($data['items'])) {
             throw new \InvalidArgumentException('Pedido deve conter ao menos um item');
         }
@@ -40,10 +39,6 @@ class CreateOrderUseCase
         $items = [];
         
         foreach ($data['items'] as $item_data) {
-            if ($item_data['quantity'] <= 0) {
-                throw new \InvalidArgumentException('Quantidade deve ser maior que zero');
-            }
-
             $product = $this->product_repository->findById($item_data['product_id']);
             if (!$product) {
                 throw new \InvalidArgumentException("Produto {$item_data['product_id']} não encontrado");
