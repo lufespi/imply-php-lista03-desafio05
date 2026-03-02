@@ -13,5 +13,5 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' \
     /etc/apache2/conf-available/*.conf
 
 WORKDIR /var/www/html
-COPY . /var/www/html
+COPY ./backend /var/www/html
 RUN chown -R www-data:www-data /var/www/html

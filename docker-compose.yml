@@ -5,7 +5,8 @@ services:
     ports:
       - "8080:80"
     volumes:
-      - ./:/var/www/html
+      - ./backend:/var/www/html
+      - ./frontend:/var/www/html/public/frontend
     env_file:
       - .env
     depends_on:
