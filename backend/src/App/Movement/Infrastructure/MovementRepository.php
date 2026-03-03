@@ -4,8 +4,6 @@ namespace App\Movement\Infrastructure;
 
 use App\Movement\MovementRepositoryInterface;
 use App\Movement\Domain\Movement;
-use App\Movement\Domain\MovementType;
-use App\Movement\Domain\MovementReason;
 use Database\Connection;
 use Database\QueryBuilder;
 
@@ -30,5 +28,24 @@ class MovementRepository implements MovementRepositoryInterface
             'reason'     => $movement->getReason()->value,
         ]);
         return $movement;
+    }
+
+    public function list(): array
+    {
+        return $this->qb
+            ->table('movements')
+            ->select([
+                'movements.id',
+                'movements.product_id',
+                'p.name AS product_name',
+                'movements.order_id',
+                'movements.type',
+                'movements.quantity',
+                'movements.moved_at',
+                'movements.reason',
+            ])
+            ->join('products p', 'movements.product_id', '=', 'p.id')
+            ->orderBy('movements.moved_at', 'DESC')
+            ->get();
     }
 }

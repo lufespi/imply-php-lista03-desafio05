@@ -11,16 +11,11 @@ class Category
         string $name,
         ?string $id = null
     ) {
-        $this->validateName($name);
-        $this->id = $id ?? uniqid('cat_', true);
-        $this->name = $name;
-    }
-
-    private function validateName(string $name): void
-    {
         if (empty(trim($name))) {
             throw new \InvalidArgumentException('Nome da categoria não pode ser vazio');
         }
+        $this->id   = $id ?? uniqid('cat_', true);
+        $this->name = $name;
     }
 
     public function getId(): string

@@ -1,0 +1,15 @@
+<?php
+
+class CreateOrdersTable
+{
+    public function up(\PDO $pdo): void
+    {
+        $pdo->exec(
+            "CREATE TABLE IF NOT EXISTS orders (
+                id         VARCHAR   PRIMARY KEY,
+                order_date TIMESTAMP NOT NULL,
+                created_at TIMESTAMP NOT NULL DEFAULT now()
+            )"
+        );
+    }
+}
