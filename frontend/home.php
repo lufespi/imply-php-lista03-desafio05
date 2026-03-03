@@ -25,9 +25,21 @@
         </section>
 
         <section id="produtos">
-            <h2>Nossos Produtos</h2>
+            <h2>Produtos Disponíveis</h2>
             <div id="produtos-lista">
-                <p>Carregando produtos...</p>
+                <p>Produtos</p>
+            </div>
+        </section>
+
+        <section id="carrinho" style="display:none">
+            <h2>Carrinho</h2>
+            <div id="carrinho-itens"></div>
+            <div id="carrinho-rodape">
+                <p class="cart-total">Total: <strong>R$ <span id="carrinho-total-valor">0,00</span></strong></p>
+                <div class="cart-actions">
+                    <button id="btn-limpar-carrinho" class="btn-secondary">Limpar Carrinho</button>
+                    <button id="btn-comprar" class="btn-checkout">Comprar</button>
+                </div>
             </div>
         </section>
     </main>

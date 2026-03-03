@@ -29,8 +29,7 @@
             <button class="tab-btn" data-tab="movimentos">Movimentos</button>
         </div>
 
-        
-        <section id="categorias-section" class="admin-section active">
+<section id="categorias-section" class="admin-section active">
             <h2>Gerenciar Categorias</h2>
             
             <div class="form-container">
@@ -68,10 +67,6 @@
                         <input type="text" id="produto-nome" required>
                     </div>
                     <div class="form-group">
-                        <label for="produto-descricao">Descrição:</label>
-                        <textarea id="produto-descricao" rows="3"></textarea>
-                    </div>
-                    <div class="form-group">
                         <label for="produto-categoria">Categoria:</label>
                         <select id="produto-categoria" required>
                             <option value="">Selecione uma categoria</option>
@@ -102,23 +97,14 @@
 
         <section id="pedidos-section" class="admin-section">
             <h2>Gerenciar Pedidos</h2>
-            
-            <div class="form-container">
-                <h3>Novo Pedido</h3>
+
+            <div class="form-container" id="pedido-form-container" style="display:none">
+                <h3 id="pedido-form-titulo">Editar Pedido</h3>
                 <form id="pedido-form">
                     <input type="hidden" id="pedido-id">
                     <div class="form-group">
-                        <label for="pedido-cliente">Cliente:</label>
-                        <input type="text" id="pedido-cliente" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="pedido-data">Data:</label>
-                        <input type="date" id="pedido-data" required>
-                    </div>
-                    <div class="form-group">
                         <h4>Itens do Pedido</h4>
-                        <div id="pedido-itens">
-                        </div>
+                        <div id="pedido-itens"></div>
                         <button type="button" class="btn-secondary" id="pedido-adicionar-item">+ Adicionar Item</button>
                     </div>
                     <div class="form-actions">
@@ -197,6 +183,6 @@
         <p>&copy; 2026 LufeStore. Todos os direitos reservados.</p>
     </footer>
 
-    <script src="/frontend/js/admin.js"></script>
+    <script type="module" src="/frontend/js/admin/index.js"></script>
 </body>
 </html>
