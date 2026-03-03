@@ -1,57 +1,58 @@
 import { API_BASE } from './state.js';
 
-async function load_products_select() {
-    const select = document.getElementById('movimento-produto');
+const TYPE_LABELS   = { entrada: 'Entrada', saida: 'Saída' };
+const REASON_LABELS = { venda: 'Venda', reajuste: 'Reajuste', reposicao: 'Reposição' };
+
+export async function loadMovements() {
+    const container = document.getElementById('movimentos-lista');
 
     try {
-        const response = await fetch(`${API_BASE}/products`);
-        const data = await response.json();
+        const response       = await fetch(`${API_BASE}/movements`);
+        const movement_data  = await response.json();
 
-        if (data.data) {
-            let html = '<option value="">Selecione um produto</option>';
-            data.data.forEach(product => {
-                html += `<option value="${product.id}">${product.name}</option>`;
-            });
-            select.innerHTML = html;
+        const movements = movement_data.data ?? [];
+
+        if (movements.length === 0) {
+            container.innerHTML = '<p>Nenhum movimento registrado.</p>';
+            return;
         }
+
+        const rows = movements.map(m => {
+            const type_label   = TYPE_LABELS[m.type]    ?? m.type;
+            const reason_label = REASON_LABELS[m.reason] ?? m.reason;
+            const product_name = m.product_name ?? m.product_id;
+            const badge_class  = m.type === 'entrada' ? 'badge-entrada' : 'badge-saida';
+            const order_cell   = m.order_id
+                ? `<span class="order-ref">${m.order_id}</span>`
+                : '<span class="text-muted">—</span>';
+
+            return `
+                <tr>
+                    <td>${m.moved_at}</td>
+                    <td>${product_name}</td>
+                    <td><span class="badge ${badge_class}">${type_label}</span></td>
+                    <td>${m.quantity}</td>
+                    <td>${reason_label}</td>
+                    <td>${order_cell}</td>
+                </tr>`;
+        }).join('');
+
+        container.innerHTML = `
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Data/Hora</th>
+                        <th>Produto</th>
+                        <th>Tipo</th>
+                        <th>Qtd</th>
+                        <th>Motivo</th>
+                        <th>Pedido</th>
+                    </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>`;
     } catch (err) {
-        console.error('Erro ao carregar produtos:', err);
+        console.error('Erro ao carregar movimentos:', err);
+        container.innerHTML = '<p>Erro ao carregar movimentos.</p>';
     }
 }
-
-async function save_movement(event) {
-    event.preventDefault();
-
-    const product_id = document.getElementById('movimento-produto').value;
-    const type       = document.getElementById('movimento-tipo').value;
-    const quantity   = parseInt(document.getElementById('movimento-quantidade').value);
-    const reason     = document.getElementById('movimento-motivo').value;
-    const note       = document.getElementById('movimento-observacao').value;
-
-    const body = { product_id, type, quantity, reason, note };
-
-    try {
-        const response = await fetch(`${API_BASE}/movements`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body),
-        });
-
-        if (response.ok) {
-            alert('Movimento registrado!');
-            document.getElementById('movimento-form').reset();
-        } else {
-            const err = await response.json();
-            alert('Erro: ' + (err.error || 'Erro desconhecido'));
-        }
-    } catch (err) {
-        console.error('Erro:', err);
-        alert('Erro ao registrar movimento');
-    }
-}
-
-function clear_movement_form() {
-    document.getElementById('movimento-form').reset();
-}
-
-export { load_products_select, save_movement, clear_movement_form };

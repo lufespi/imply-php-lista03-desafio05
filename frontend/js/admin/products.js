@@ -1,6 +1,6 @@
 import { API_BASE, state } from './state.js';
 
-async function load_products() {
+async function loadProducts() {
     const list = document.getElementById('produtos-lista');
     list.innerHTML = '<p>Carregando...</p>';
 
@@ -24,8 +24,8 @@ async function load_products() {
                         <p>Preço: R$ ${((product.price_in_cents || 0) / 100).toFixed(2)} | Estoque: ${product.stock || 0}</p>
                     </div>
                     <div class="item-actions">
-                        <button class="btn-primary" onclick="edit_product('${product.id}')">Editar</button>
-                        <button class="btn-danger" onclick="delete_product('${product.id}')">Excluir</button>
+                        <button class="btn-primary" onclick="editProduct('${product.id}')">Editar</button>
+                        <button class="btn-danger" onclick="deleteProduct('${product.id}')">Excluir</button>
                     </div>
                 </div>
             `;
@@ -38,7 +38,7 @@ async function load_products() {
     }
 }
 
-async function load_categories_select() {
+async function loadCategoriesSelect() {
     const select = document.getElementById('produto-categoria');
 
     try {
@@ -57,7 +57,7 @@ async function load_categories_select() {
     }
 }
 
-async function save_product(event) {
+async function saveProduct(event) {
     event.preventDefault();
 
     const id          = document.getElementById('produto-id').value;
@@ -85,8 +85,8 @@ async function save_product(event) {
 
         if (response.ok) {
             alert(id ? 'Produto atualizado!' : 'Produto criado!');
-            clear_product_form();
-            load_products();
+            clearProductForm();
+            loadProducts();
         } else {
             const err = await response.json();
             alert('Erro: ' + (err.error || 'Erro desconhecido'));
@@ -97,7 +97,7 @@ async function save_product(event) {
     }
 }
 
-function edit_product(id) {
+function editProduct(id) {
     const product = state.products.find(p => p.id === id);
     if (!product) return;
 
@@ -110,7 +110,7 @@ function edit_product(id) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-async function delete_product(id) {
+async function deleteProduct(id) {
     if (!confirm('Deseja realmente excluir este produto?')) return;
 
     try {
@@ -122,7 +122,7 @@ async function delete_product(id) {
 
         if (response.ok) {
             alert('Produto excluído!');
-            load_products();
+            loadProducts();
         } else {
             const err = await response.json();
             alert('Erro: ' + (err.error || 'Erro desconhecido'));
@@ -133,9 +133,9 @@ async function delete_product(id) {
     }
 }
 
-function clear_product_form() {
+function clearProductForm() {
     document.getElementById('produto-form').reset();
     document.getElementById('produto-id').value = '';
 }
 
-export { load_products, load_categories_select, save_product, edit_product, delete_product, clear_product_form };
+export { loadProducts, loadCategoriesSelect, saveProduct, editProduct, deleteProduct, clearProductForm };

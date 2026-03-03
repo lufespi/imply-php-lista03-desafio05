@@ -1,11 +1,11 @@
 import { API_BASE, state } from './state.js';
-import { load_products } from './products.js';
+import { loadProducts } from './products.js';
 
-async function load_orders() {
+async function loadOrders() {
     const list = document.getElementById('pedidos-lista');
     list.innerHTML = '<p>Carregando...</p>';
 
-    if (state.products.length === 0) await load_products();
+    if (state.products.length === 0) await loadProducts();
 
     try {
         const response = await fetch(`${API_BASE}/orders`);
@@ -28,8 +28,8 @@ async function load_orders() {
                         <p>Itens: ${items_count} | Total: R$ ${total}</p>
                     </div>
                     <div class="item-actions">
-                        <button class="btn-primary" onclick="edit_order('${order.id}')">Editar</button>
-                        <button class="btn-danger" onclick="delete_order('${order.id}')">Excluir</button>
+                        <button class="btn-primary" onclick="editOrder('${order.id}')">Editar</button>
+                        <button class="btn-danger" onclick="deleteOrder('${order.id}')">Excluir</button>
                     </div>
                 </div>
             `;
@@ -42,7 +42,7 @@ async function load_orders() {
     }
 }
 
-function create_item_row(product_id = '', quantity = 1) {
+function createItemRow(product_id = '', quantity = 1) {
     const options = state.products
         .map(p => `<option value="${p.id}" ${p.id === product_id ? 'selected' : ''}>${p.name}</option>`)
         .join('');
@@ -61,11 +61,11 @@ function create_item_row(product_id = '', quantity = 1) {
     return row;
 }
 
-function add_order_item() {
-    document.getElementById('pedido-itens').appendChild(create_item_row());
+function addOrderItem() {
+    document.getElementById('pedido-itens').appendChild(createItemRow());
 }
 
-async function save_order(event) {
+async function saveOrder(event) {
     event.preventDefault();
 
     const id = document.getElementById('pedido-id').value;
@@ -100,8 +100,8 @@ async function save_order(event) {
 
         if (response.ok) {
             alert('Pedido atualizado!');
-            clear_order_form();
-            load_orders();
+            clearOrderForm();
+            loadOrders();
         } else {
             const err = await response.json();
             alert('Erro: ' + (err.error || 'Erro desconhecido'));
@@ -112,7 +112,7 @@ async function save_order(event) {
     }
 }
 
-async function edit_order(id) {
+async function editOrder(id) {
     try {
         const response = await fetch(`${API_BASE}/orders?id=${id}`);
         const order    = await response.json();
@@ -124,7 +124,7 @@ async function edit_order(id) {
         const container = document.getElementById('pedido-itens');
         container.innerHTML = '';
         (order.items || []).forEach(item => {
-            container.appendChild(create_item_row(item.product_id, item.quantity));
+            container.appendChild(createItemRow(item.product_id, item.quantity));
         });
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -134,7 +134,7 @@ async function edit_order(id) {
     }
 }
 
-async function delete_order(id) {
+async function deleteOrder(id) {
     if (!confirm('Deseja realmente excluir este pedido? O estoque será reestabelecido.')) return;
 
     try {
@@ -146,8 +146,8 @@ async function delete_order(id) {
 
         if (response.ok) {
             alert('Pedido excluído!');
-            clear_order_form();
-            load_orders();
+            clearOrderForm();
+            loadOrders();
         } else {
             const err = await response.json();
             alert('Erro: ' + (err.error || 'Erro desconhecido'));
@@ -158,7 +158,7 @@ async function delete_order(id) {
     }
 }
 
-function clear_order_form() {
+function clearOrderForm() {
     document.getElementById('pedido-form').reset();
     document.getElementById('pedido-id').value                = '';
     document.getElementById('pedido-form-titulo').textContent = 'Editar Pedido';
@@ -166,4 +166,4 @@ function clear_order_form() {
     document.getElementById('pedido-form-container').style.display = 'none';
 }
 
-export { load_orders, create_item_row, add_order_item, save_order, edit_order, delete_order, clear_order_form };
+export { loadOrders, createItemRow, addOrderItem, saveOrder, editOrder, deleteOrder, clearOrderForm };

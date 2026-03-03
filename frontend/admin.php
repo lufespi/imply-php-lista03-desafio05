@@ -122,55 +122,10 @@
             </div>
         </section>
 
-        <!-- Seção Movimentos -->
         <section id="movimentos-section" class="admin-section">
-            <h2>Gerenciar Movimentos de Estoque</h2>
-            
-            <div class="form-container">
-                <h3>Novo Movimento</h3>
-                <form id="movimento-form">
-                    <div class="form-group">
-                        <label for="movimento-produto">Produto:</label>
-                        <select id="movimento-produto" required>
-                            <option value="">Selecione um produto</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="movimento-tipo">Tipo:</label>
-                        <select id="movimento-tipo" required>
-                            <option value="">Selecione o tipo</option>
-                            <option value="IN">Entrada</option>
-                            <option value="OUT">Saída</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="movimento-quantidade">Quantidade:</label>
-                        <input type="number" id="movimento-quantidade" min="1" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="movimento-motivo">Motivo:</label>
-                        <select id="movimento-motivo" required>
-                            <option value="">Selecione o motivo</option>
-                            <option value="PURCHASE">Compra</option>
-                            <option value="SALE">Venda</option>
-                            <option value="ADJUSTMENT">Ajuste</option>
-                            <option value="RETURN">Devolução</option>
-                            <option value="DAMAGE">Dano</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="movimento-observacao">Observação:</label>
-                        <textarea id="movimento-observacao" rows="2"></textarea>
-                    </div>
-                    <div class="form-actions">
-                        <button type="submit" class="btn-primary">Registrar</button>
-                        <button type="button" class="btn-secondary" id="movimento-cancelar">Cancelar</button>
-                    </div>
-                </form>
-            </div>
+            <h2>Movimentos de Estoque</h2>
 
             <div class="list-container">
-                <h3>Histórico de Movimentos</h3>
                 <div id="movimentos-lista">
                     <p>Carregando...</p>
                 </div>

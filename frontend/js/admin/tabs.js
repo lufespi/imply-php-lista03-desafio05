@@ -1,9 +1,9 @@
-import { load_categories } from './categories.js';
-import { load_products, load_categories_select } from './products.js';
-import { load_orders } from './orders.js';
-import { load_products_select } from './movements.js';
+import { loadCategories } from './categories.js';
+import { loadProducts, loadCategoriesSelect } from './products.js';
+import { loadOrders } from './orders.js';
+import { loadMovements } from './movements.js';
 
-function init_tabs() {
+function initTabs() {
     const tab_buttons = document.querySelectorAll('.tab-btn');
 
     tab_buttons.forEach(btn => {
@@ -16,17 +16,17 @@ function init_tabs() {
             document.getElementById(`${tab_name}-section`).classList.add('active');
 
             if (tab_name === 'categorias') {
-                load_categories();
+                loadCategories();
             } else if (tab_name === 'produtos') {
-                load_products();
-                load_categories_select();
+                loadProducts();
+                loadCategoriesSelect();
             } else if (tab_name === 'pedidos') {
-                load_orders();
+                loadOrders();
             } else if (tab_name === 'movimentos') {
-                load_products_select();
+                loadMovements();
             }
         });
     });
 }
 
-export { init_tabs };
+export { initTabs };

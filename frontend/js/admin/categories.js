@@ -1,6 +1,6 @@
 import { API_BASE, state } from './state.js';
 
-async function load_categories() {
+async function loadCategories() {
     const list = document.getElementById('categorias-lista');
     list.innerHTML = '<p>Carregando...</p>';
 
@@ -23,8 +23,8 @@ async function load_categories() {
                         <h4>${category.name}</h4>
                     </div>
                     <div class="item-actions">
-                        <button class="btn-primary" onclick="edit_category('${category.id}')">Editar</button>
-                        <button class="btn-danger" onclick="delete_category('${category.id}')">Excluir</button>
+                        <button class="btn-primary" onclick="editCategory('${category.id}')">Editar</button>
+                        <button class="btn-danger" onclick="deleteCategory('${category.id}')">Excluir</button>
                     </div>
                 </div>
             `;
@@ -37,7 +37,7 @@ async function load_categories() {
     }
 }
 
-async function save_category(event) {
+async function saveCategory(event) {
     event.preventDefault();
 
     const id   = document.getElementById('categoria-id').value;
@@ -56,8 +56,8 @@ async function save_category(event) {
 
         if (response.ok) {
             alert(id ? 'Categoria atualizada!' : 'Categoria criada!');
-            clear_category_form();
-            load_categories();
+            clearCategoryForm();
+            loadCategories();
         } else {
             const err = await response.json();
             alert('Erro: ' + (err.error || 'Erro desconhecido'));
@@ -68,7 +68,7 @@ async function save_category(event) {
     }
 }
 
-function edit_category(id) {
+function editCategory(id) {
     const category = state.categories.find(c => c.id === id);
     if (!category) return;
 
@@ -78,7 +78,7 @@ function edit_category(id) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-async function delete_category(id) {
+async function deleteCategory(id) {
     if (!confirm('Deseja realmente excluir esta categoria?')) return;
 
     try {
@@ -90,8 +90,8 @@ async function delete_category(id) {
 
         if (response.ok) {
             alert('Categoria excluída!');
-            clear_category_form();
-            load_categories();
+            clearCategoryForm();
+            loadCategories();
         } else {
             const err = await response.json();
             alert('Erro: ' + (err.error || 'Erro desconhecido'));
@@ -102,9 +102,9 @@ async function delete_category(id) {
     }
 }
 
-function clear_category_form() {
+function clearCategoryForm() {
     document.getElementById('categoria-form').reset();
     document.getElementById('categoria-id').value = '';
 }
 
-export { load_categories, save_category, edit_category, delete_category, clear_category_form };
+export { loadCategories, saveCategory, editCategory, deleteCategory, clearCategoryForm };
