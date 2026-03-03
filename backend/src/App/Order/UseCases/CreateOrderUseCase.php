@@ -36,7 +36,6 @@ class CreateOrderUseCase
         $order_id = uniqid('order_', true);
         $items    = [];
 
-        // --- First pass: validate stock, deduct quantities, build items ---
         foreach ($data['items'] as $item_data) {
             $product = $this->product_repository->findById($item_data['product_id']);
             if (!$product) {
@@ -59,14 +58,12 @@ class CreateOrderUseCase
             ];
         }
 
-        // --- Persist order (with items) BEFORE movements (FK: movements.order_id → orders.id) ---
         $order = new Order(
             array_column($items, 'item'),
             $order_id
         );
         $order = $this->repository->create($order);
 
-        // --- Second pass: deduct stock + record movements ---
         foreach ($items as $entry) {
             $entry['product']->reduceStock($entry['qty']);
             $this->product_repository->update($entry['product']->getId(), $entry['product']);

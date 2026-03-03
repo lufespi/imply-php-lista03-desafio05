@@ -11,18 +11,13 @@ class OrderItem
 
     public function __construct(string $order_id, string $product_id, int $quantity, int $unit_price)
     {
-        $this->validateQuantity($quantity);
-        $this->order_id = $order_id;
-        $this->product_id = $product_id;
-        $this->quantity = $quantity;
-        $this->price_in_cents = $unit_price;
-    }
-
-    private function validateQuantity(int $quantity): void
-    {
-        if ($quantity < 0) {
+        if ($quantity <= 0) {
             throw new \InvalidArgumentException('Quantidade deve ser maior que zero');
         }
+        $this->order_id       = $order_id;
+        $this->product_id     = $product_id;
+        $this->quantity       = $quantity;
+        $this->price_in_cents = $unit_price;
     }
 
     public function getOrderId(): string

@@ -10,10 +10,12 @@ use Database\QueryBuilder;
 class ProductRepository implements ProductRepositoryInterface
 {
     private QueryBuilder $qb;
+    private \PDO         $pdo;
 
     public function __construct()
     {
-        $this->qb = new QueryBuilder(Connection::getInstance());
+        $this->pdo = Connection::getInstance();
+        $this->qb  = new QueryBuilder($this->pdo);
     }
 
     public function create(Product $product): Product
@@ -60,7 +62,16 @@ class ProductRepository implements ProductRepositoryInterface
 
     public function delete(string $id): bool
     {
-        return $this->qb->table('products')->where('id', $id)->delete() > 0;
+        $this->pdo->beginTransaction();
+        try {
+            $this->qb->table('movements')->where('product_id', $id)->delete();
+            $deleted = $this->qb->table('products')->where('id', $id)->delete() > 0;
+            $this->pdo->commit();
+            return $deleted;
+        } catch (\Exception $e) {
+            $this->pdo->rollBack();
+            throw $e;
+        }
     }
 
     private function hydrate(array $row): Product

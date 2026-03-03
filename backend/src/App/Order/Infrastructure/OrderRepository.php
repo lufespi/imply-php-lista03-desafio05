@@ -78,10 +78,17 @@ class OrderRepository implements OrderRepositoryInterface
 
     public function delete(string $id): bool
     {
-        return $this->qb->table('orders')->where('id', $id)->delete() > 0;
+        $this->pdo->beginTransaction();
+        try {
+            $this->qb->table('products_orders')->where('order_id', $id)->delete();
+            $deleted = $this->qb->table('orders')->where('id', $id)->delete() > 0;
+            $this->pdo->commit();
+            return $deleted;
+        } catch (\Exception $e) {
+            $this->pdo->rollBack();
+            throw $e;
+        }
     }
-
-    // -------------------------------------------------------------------------
 
     private function insertItems(Order $order): void
     {

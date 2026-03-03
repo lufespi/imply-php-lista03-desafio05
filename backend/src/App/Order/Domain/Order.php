@@ -4,11 +4,9 @@ namespace App\Order\Domain;
 
 class Order
 {
-    private string $id;
+    private string    $id;
     private \DateTime $date_time;
-
-    /** @var OrderItem[] */ 
-    private array $items;
+    private array     $items;
 
     public function __construct(
         array $items = [],
@@ -38,12 +36,10 @@ class Order
     public function getTotal(): int
     {
         return array_reduce(
-            $this->items, 
-            function ($carry, OrderItem $item): int 
-            {
-                return $carry + $item->getSubtotal();
-            }, 
-            0);
+            $this->items,
+            fn(int $carry, OrderItem $item) => $carry + $item->getSubtotal(),
+            0
+        );
     }
 
     public function toArray(): array
