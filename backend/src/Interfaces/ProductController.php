@@ -9,19 +9,22 @@ use App\Product\UseCases\GetProductByIdUseCase;
 use App\Product\UseCases\UpdateProductUseCase;
 use App\Product\UseCases\DeleteProductUseCase;
 use App\Category\Infrastructure\CategoryRepository;
+use App\Movement\Infrastructure\MovementRepository;
 use App\Order\Infrastructure\OrderRepository;
 
 class ProductController extends BaseController
 {
     private ProductRepository $repository;
     private CategoryRepository $category_repository;
+    private MovementRepository $movement_repository;
     private OrderRepository $order_repository;
 
     public function __construct()
     {
-        $this->repository = new ProductRepository();
+        $this->repository          = new ProductRepository();
         $this->category_repository = new CategoryRepository();
-        $this->order_repository = new OrderRepository();
+        $this->movement_repository = new MovementRepository();
+        $this->order_repository    = new OrderRepository();
     }
 
     public function create(): void
@@ -33,14 +36,14 @@ class ProductController extends BaseController
             $this->validateNumeric($data['price_in_cents'], 'price_in_cents');
             $this->validateNumeric($data['stock'], 'stock');
 
-            $use_case = new CreateProductUseCase($this->repository, $this->category_repository);
+            $use_case = new CreateProductUseCase($this->repository, $this->category_repository, $this->movement_repository);
             $product = $use_case->execute($data);
 
             $this->jsonResponse($product->toArray(), 201);
         } catch (\InvalidArgumentException $e) {
             $this->errorResponse($e->getMessage(), 400);
-        } catch (\Exception $e) {
-            $this->errorResponse('Erro interno do servidor', 500);
+        } catch (\Throwable $e) {
+            $this->errorResponse($e->getMessage(), 500);
         }
     }
 
@@ -59,8 +62,8 @@ class ProductController extends BaseController
 
             $result = array_map(fn($p) => $p->toArray(), $products);
             $this->jsonResponse(['data' => $result], 200);
-        } catch (\Exception $e) {
-            $this->errorResponse('Erro interno do servidor', 500);
+        } catch (\Throwable $e) {
+            $this->errorResponse($e->getMessage(), 500);
         }
     }
 
@@ -81,8 +84,8 @@ class ProductController extends BaseController
             }
 
             $this->jsonResponse($product->toArray(), 200);
-        } catch (\Exception $e) {
-            $this->errorResponse('Erro interno do servidor', 500);
+        } catch (\Throwable $e) {
+            $this->errorResponse($e->getMessage(), 500);
         }
     }
 
@@ -102,7 +105,7 @@ class ProductController extends BaseController
                 $this->validateNumeric($data['stock'], 'stock');
             }
 
-            $use_case = new UpdateProductUseCase($this->repository, $this->category_repository);
+            $use_case = new UpdateProductUseCase($this->repository, $this->category_repository, $this->movement_repository);
             $product = $use_case->execute($data['id'], $data);
 
             if (!$product) {
@@ -112,8 +115,8 @@ class ProductController extends BaseController
             $this->jsonResponse($product->toArray(), 200);
         } catch (\InvalidArgumentException $e) {
             $this->errorResponse($e->getMessage(), 400);
-        } catch (\Exception $e) {
-            $this->errorResponse('Erro interno do servidor', 500);
+        } catch (\Throwable $e) {
+            $this->errorResponse($e->getMessage(), 500);
         }
     }
 
@@ -139,9 +142,8 @@ class ProductController extends BaseController
             exit;
         } catch (\InvalidArgumentException $e) {
             $this->errorResponse($e->getMessage(), 400);
-        } catch (\Exception $e) {
-            $this->errorResponse('Erro interno do servidor', 500);
+        } catch (\Throwable $e) {
+            $this->errorResponse($e->getMessage(), 500);
         }
     }
 }
-

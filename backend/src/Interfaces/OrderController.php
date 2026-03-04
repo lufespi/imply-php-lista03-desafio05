@@ -52,8 +52,8 @@ class OrderController extends BaseController
             $this->jsonResponse($order->toArray(), 201);
         } catch (\InvalidArgumentException $e) {
             $this->errorResponse($e->getMessage(), 400);
-        } catch (\Exception $e) {
-            $this->errorResponse('Erro interno do servidor', 500);
+        } catch (\Throwable $e) {
+            $this->errorResponse($e->getMessage(), 500);
         }
     }
 
@@ -72,8 +72,8 @@ class OrderController extends BaseController
 
             $result = array_map(fn($o) => $o->toArray(), $orders);
             $this->jsonResponse(['data' => $result], 200);
-        } catch (\Exception $e) {
-            $this->errorResponse('Erro interno do servidor', 500);
+        } catch (\Throwable $e) {
+            $this->errorResponse($e->getMessage(), 500);
         }
     }
 
@@ -94,8 +94,8 @@ class OrderController extends BaseController
             }
 
             $this->jsonResponse($order->toArray(), 200);
-        } catch (\Exception $e) {
-            $this->errorResponse('Erro interno do servidor', 500);
+        } catch (\Throwable $e) {
+            $this->errorResponse($e->getMessage(), 500);
         }
     }
 
@@ -135,8 +135,8 @@ class OrderController extends BaseController
             $this->jsonResponse($order->toArray(), 200);
         } catch (\InvalidArgumentException $e) {
             $this->errorResponse($e->getMessage(), 400);
-        } catch (\Exception $e) {
-            $this->errorResponse('Erro interno do servidor', 500);
+        } catch (\Throwable $e) {
+            $this->errorResponse($e->getMessage(), 500);
         }
     }
 
@@ -166,8 +166,8 @@ class OrderController extends BaseController
             exit;
         } catch (\InvalidArgumentException $e) {
             $this->errorResponse($e->getMessage(), 400);
-        } catch (\Exception $e) {
-            $this->errorResponse('Erro interno do servidor', 500);
+        } catch (\Throwable $e) {
+            $this->errorResponse($e->getMessage(), 500);
         }
     }
 }

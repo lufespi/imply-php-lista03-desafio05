@@ -20,3 +20,4 @@ Route::get('/api/orders', 'OrderController@list');
 Route::put('/api/orders', 'OrderController@update');
 Route::delete('/api/orders', 'OrderController@delete');
 
+Route::get('/api/movements', 'MovementController@list');

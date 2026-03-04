@@ -34,8 +34,8 @@ class CategoryController extends BaseController
             $this->jsonResponse($category->toArray(), 201);
         } catch (\InvalidArgumentException $e) {
             $this->errorResponse($e->getMessage(), 400);
-        } catch (\Exception $e) {
-            $this->errorResponse('Erro interno do servidor', 500);
+        } catch (\Throwable $e) {
+            $this->errorResponse($e->getMessage(), 500);
         }
     }
 
@@ -54,8 +54,8 @@ class CategoryController extends BaseController
 
             $result = array_map(fn($c) => $c->toArray(), $categories);
             $this->jsonResponse(['data' => $result], 200);
-        } catch (\Exception $e) {
-            $this->errorResponse('Erro interno do servidor', 500);
+        } catch (\Throwable $e) {
+            $this->errorResponse($e->getMessage(), 500);
         }
     }
 
@@ -76,8 +76,8 @@ class CategoryController extends BaseController
             }
 
             $this->jsonResponse($category->toArray(), 200);
-        } catch (\Exception $e) {
-            $this->errorResponse('Erro interno do servidor', 500);
+        } catch (\Throwable $e) {
+            $this->errorResponse($e->getMessage(), 500);
         }
     }
 
@@ -100,8 +100,8 @@ class CategoryController extends BaseController
             $this->jsonResponse($category->toArray(), 200);
         } catch (\InvalidArgumentException $e) {
             $this->errorResponse($e->getMessage(), 400);
-        } catch (\Exception $e) {
-            $this->errorResponse('Erro interno do servidor', 500);
+        } catch (\Throwable $e) {
+            $this->errorResponse($e->getMessage(), 500);
         }
     }
 
@@ -127,8 +127,8 @@ class CategoryController extends BaseController
             exit;
         } catch (\InvalidArgumentException $e) {
             $this->errorResponse($e->getMessage(), 400);
-        } catch (\Exception $e) {
-            $this->errorResponse('Erro interno do servidor', 500);
+        } catch (\Throwable $e) {
+            $this->errorResponse($e->getMessage(), 500);
         }
     }
 }
