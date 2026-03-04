@@ -1,6 +1,6 @@
 <?php
 
-// docker compose exec app php /var/www/html/src/Database/Migrations/migrate.php
+// docker compose exec app php /var/www/html/src/Database/Migrations/Migrate.php
 
 require_once __DIR__ . '/../../autoload.php';
 

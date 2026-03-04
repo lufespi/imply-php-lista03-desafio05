@@ -28,4 +28,9 @@ class CreateProductsTable
              ON products(category_id)'
         );
     }
+
+    public function down(\PDO $pdo): void
+    {
+        $pdo->exec("DROP TABLE IF EXISTS products CASCADE");
+    }
 }

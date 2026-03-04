@@ -27,7 +27,7 @@ class Migration
             return true;
         }
 
-        $files = array_filter($files, fn($f) => basename($f) !== 'Migrate.php');
+        $files = array_filter($files, fn($f) => !in_array(basename($f), ['Migrate.php', 'RollbackMigrate.php'], true));
 
         sort($files);
 
@@ -95,6 +95,78 @@ class Migration
     {
         $stmt = $this->pdo->prepare(
             'INSERT INTO migrations (migration) VALUES (:name)'
+        );
+        $stmt->execute([':name' => $name]);
+    }
+
+    public function rollback(bool $verbose = false): bool
+    {
+        $cli = $verbose || PHP_SAPI === 'cli';
+
+        $this->ensureMigrationsTable();
+
+        $executed = $this->getExecuted();
+
+        if (count($executed) === 0) {
+            if ($cli) echo "  Nenhuma migration para reverter.\n";
+            return true;
+        }
+
+        // Reverte em ordem reversa (última executada primeiro)
+        $executed = array_reverse($executed);
+
+        $reverted = 0;
+        $errors   = 0;
+
+        foreach ($executed as $basename) {
+            $file = $this->migrations_path . DIRECTORY_SEPARATOR . $basename . '.php';
+
+            if (!file_exists($file)) {
+                if ($cli) echo "  [ERRO] Arquivo não encontrado: {$basename}.php\n";
+                $errors++;
+                continue;
+            }
+
+            try {
+                require_once $file;
+
+                $class_name = explode('_', $basename, 3)[2];
+                $migration  = new $class_name();
+                
+                if (!method_exists($migration, 'down')) {
+                    if ($cli) echo "  [ERRO] Método down() não existe em: {$basename}\n";
+                    $errors++;
+                    continue;
+                }
+
+                $migration->down($this->pdo);
+                $this->removeRecord($basename);
+
+                if ($cli) echo "  [ OK ] {$basename} revertida\n";
+                $reverted++;
+            } catch (\Throwable $e) {
+                if ($cli) echo "  [ERRO] {$basename}: {$e->getMessage()}\n";
+                $errors++;
+            }
+        }
+
+        if ($cli) {
+            echo "\n";
+            if ($errors > 0) {
+                echo "{$errors} migration(s) falharam ao reverter.\n";
+            }
+            if ($reverted > 0) {
+                echo "{$reverted} migration(s) revertidas com sucesso.\n";
+            }
+        }
+
+        return $errors === 0;
+    }
+
+    private function removeRecord(string $name): void
+    {
+        $stmt = $this->pdo->prepare(
+            'DELETE FROM migrations WHERE migration = :name'
         );
         $stmt->execute([':name' => $name]);
     }

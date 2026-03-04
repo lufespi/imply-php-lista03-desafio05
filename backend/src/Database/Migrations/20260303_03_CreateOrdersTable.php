@@ -12,4 +12,9 @@ class CreateOrdersTable
             )"
         );
     }
+
+    public function down(\PDO $pdo): void
+    {
+        $pdo->exec("DROP TABLE IF EXISTS orders CASCADE");
+    }
 }

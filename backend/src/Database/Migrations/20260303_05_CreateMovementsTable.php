@@ -49,4 +49,11 @@ class CreateMovementsTable
             'CREATE INDEX IF NOT EXISTS idx_movements_order_id ON movements(order_id)'
         );
     }
+
+    public function down(\PDO $pdo): void
+    {
+        $pdo->exec("DROP TABLE IF EXISTS movements CASCADE");
+        $pdo->exec("DROP TYPE IF EXISTS movement_type CASCADE");
+        $pdo->exec("DROP TYPE IF EXISTS movement_reason CASCADE");
+    }
 }
