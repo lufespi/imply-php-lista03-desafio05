@@ -3,6 +3,8 @@
 namespace Database;
 
 use Config\Database;
+use Database\Drivers\DatabaseDriverInterface;
+use Database\Drivers\PostgreSQLDriver;
 
 class Connection
 {
@@ -14,26 +16,19 @@ class Connection
     {
         if (self::$instance === null) {
             $config = Database::get();
-
-            $dsn = sprintf(
-                'pgsql:host=%s;port=%s;dbname=%s',
-                $config['host'],
-                $config['port'],
-                $config['dbname']
-            );
-
-            self::$instance = new \PDO(
-                $dsn,
-                $config['user'],
-                $config['password'],
-                [
-                    \PDO::ATTR_ERRMODE            => \PDO::ERRMODE_EXCEPTION,
-                    \PDO::ATTR_DEFAULT_FETCH_MODE => \PDO::FETCH_ASSOC,
-                    \PDO::ATTR_EMULATE_PREPARES   => false,
-                ]
-            );
+            $driver = self::resolveDriver($config['driver']);
+            
+            self::$instance = $driver->connect($config);
         }
 
         return self::$instance;
+    }
+
+    private static function resolveDriver(string $driverName): DatabaseDriverInterface
+    {
+        return match (strtolower($driverName)) {
+            'pgsql', 'postgresql', 'postgres' => new PostgreSQLDriver(),
+            default => throw new \InvalidArgumentException("Driver não suportado: {$driverName}")
+        };
     }
 }
