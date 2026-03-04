@@ -84,7 +84,6 @@ async function saveProduct(event) {
         });
 
         if (response.ok) {
-            alert(id ? 'Produto atualizado!' : 'Produto criado!');
             clearProductForm();
             loadProducts();
         } else {
@@ -121,7 +120,6 @@ async function deleteProduct(id) {
         });
 
         if (response.ok) {
-            alert('Produto excluído!');
             loadProducts();
         } else {
             const err = await response.json();

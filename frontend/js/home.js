@@ -183,7 +183,6 @@ async function checkout() {
         });
 
         if (response.ok) {
-            alert('Pedido realizado com sucesso!');
             clearCart();
             loadProducts();
         } else {

@@ -38,7 +38,7 @@
                     <input type="hidden" id="categoria-id">
                     <div class="form-group">
                         <label for="categoria-nome">Nome:</label>
-                        <input type="text" id="categoria-nome" required>
+                        <input type="text" id="categoria-nome" placeholder="Ex: Informática" required>
                     </div>
                     <div class="form-actions">
                         <button type="submit" class="btn-primary">Salvar</button>
@@ -64,7 +64,7 @@
                     <input type="hidden" id="produto-id">
                     <div class="form-group">
                         <label for="produto-nome">Nome:</label>
-                        <input type="text" id="produto-nome" required>
+                        <input type="text" id="produto-nome" placeholder="Ex: Teclado USB" required>
                     </div>
                     <div class="form-group">
                         <label for="produto-categoria">Categoria:</label>
@@ -74,11 +74,11 @@
                     </div>
                     <div class="form-group">
                         <label for="produto-preco">Preço:</label>
-                        <input type="number" id="produto-preco" step="0.01" min="0" required>
+                        <input type="number" id="produto-preco" step="0.01" min="0" placeholder="Ex: 19.90" required>
                     </div>
                     <div class="form-group">
                         <label for="produto-estoque">Estoque:</label>
-                        <input type="number" id="produto-estoque" min="0" required>
+                        <input type="number" id="produto-estoque" min="0" placeholder="Ex: 100" required>
                     </div>
                     <div class="form-actions">
                         <button type="submit" class="btn-primary">Salvar</button>

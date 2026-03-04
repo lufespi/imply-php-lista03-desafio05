@@ -55,7 +55,6 @@ async function saveCategory(event) {
         });
 
         if (response.ok) {
-            alert(id ? 'Categoria atualizada!' : 'Categoria criada!');
             clearCategoryForm();
             loadCategories();
         } else {
@@ -89,7 +88,6 @@ async function deleteCategory(id) {
         });
 
         if (response.ok) {
-            alert('Categoria excluída!');
             clearCategoryForm();
             loadCategories();
         } else {
