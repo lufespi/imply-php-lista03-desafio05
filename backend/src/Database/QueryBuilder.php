@@ -88,6 +88,12 @@ class QueryBuilder
 
     public function update(array $data): int
     {
+        if (empty($this->wheres)) {
+            throw new \RuntimeException(
+                'UPDATE sem WHERE não é permitido. Use where() antes de chamar update().'
+            );
+        }
+
         $set_parts       = [];
         $update_bindings = [];
         foreach ($data as $col => $val) {
@@ -110,6 +116,12 @@ class QueryBuilder
 
     public function delete(): int
     {
+        if (empty($this->wheres)) {
+            throw new \RuntimeException(
+                'DELETE sem WHERE não é permitido. Use where() antes de chamar delete().'
+            );
+        }
+
         $sql  = 'DELETE FROM ' . $this->table . $this->buildWhere();
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute($this->bindings);
