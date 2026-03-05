@@ -369,7 +369,7 @@ docker compose exec app php /var/www/html/src/Database/Migrations/Migrate.php
 
 # Reverter migrations
 docker compose exec app php /var/www/html/src/Database/Migrations/RollbackMigrate.php
-
+```
 
 ---
 
@@ -400,7 +400,6 @@ Request → Controller → UseCase → Repository → QueryBuilder → Database
 Response ← JSON ← Entity ← Result ← PDO ← Query
 ```
 
----
 
 ## 🔒 Características de Segurança
 
@@ -436,4 +435,4 @@ O projeto está configurado para usar o timezone **America/Sao_Paulo**.
 
 ---
 
-## ⭐ E por fim, fica aqui o meu agradecimento aos mentores Émerson Olveira e Pedro Muller que desde o início me incentivaram e esclareceram dúvidas sempre que eu precisava.
+## ⭐ E por fim, fica aqui o meu agradecimento especial aos mentores Émerson Olveira e Pedro Muller que desde o início me incentivaram e esclareceram dúvidas sempre que eu precisava.
