@@ -75,7 +75,6 @@ class MovementController extends BaseController
             $use_case = new CreateMovementUseCase($this->repository);
             $use_case->execute($movement);
 
-            // Ajusta o estoque do produto
             $new_stock = $type === MovementType::ENTRADA
                 ? $product->getStock() + $quantity
                 : $product->getStock() - $quantity;

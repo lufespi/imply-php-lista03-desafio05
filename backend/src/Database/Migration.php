@@ -112,7 +112,6 @@ class Migration
             return true;
         }
 
-        // Reverte em ordem reversa (última executada primeiro)
         $executed = array_reverse($executed);
 
         $reverted = 0;
