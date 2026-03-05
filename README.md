@@ -123,7 +123,7 @@ docker compose up -d --build
 ```
 
 Isso irá iniciar:
-- **app** (PHP + Apache): http://localhost:8080
+- **app** (PHP + Apache): http://localhost:8080/home
 - **db** (PostgreSQL): localhost:5432
 
 ### 4. Execute as migrations
